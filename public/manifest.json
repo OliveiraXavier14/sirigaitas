@@ -1,0 +1,24 @@
+{
+  "name": "POS e Cozinha - Festas da Vila",
+  "short_name": "POS Vila",
+  "description": "Sistema PWA de Ponto de Venda e Gestão de Cozinha para festas da vila com sincronização em tempo real.",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#090d16",
+  "theme_color": "#0f172a",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

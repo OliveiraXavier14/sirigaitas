@@ -1,0 +1,6 @@
+{
+  "name": "POS e Cozinha - Festas da Vila",
+  "description": "Sistema PWA de Ponto de Venda e Gestão de Cozinha para festas da vila com sincronização em tempo real.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

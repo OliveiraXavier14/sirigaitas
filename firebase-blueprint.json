@@ -1,0 +1,108 @@
+{
+  "entities": {
+    "Event": {
+      "title": "Event",
+      "description": "Festas ou eventos da vila",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "status": { "type": "string", "enum": ["active", "closed"] },
+        "createdAt": { "type": "string" },
+        "closedAt": { "type": "string" }
+      },
+      "required": ["name", "status", "createdAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Produtos do menu",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "category": { "type": "string" },
+        "price": { "type": "number" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["name", "category", "price", "active"]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Categorias de produtos",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "order": { "type": "number" }
+      },
+      "required": ["name"]
+    },
+    "MbwayAccount": {
+      "title": "MbwayAccount",
+      "description": "Contas para receber MBWay",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "active": { "type": "boolean" }
+      },
+      "required": ["name", "active"]
+    },
+    "Setting": {
+      "title": "Setting",
+      "description": "Definições da aplicação",
+      "type": "object",
+      "properties": {
+        "pin": { "type": "string" },
+        "appName": { "type": "string" },
+        "currentEventId": { "type": "string" }
+      }
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Pedidos do balcão e cozinha",
+      "type": "object",
+      "properties": {
+        "eventId": { "type": "string" },
+        "orderNumber": { "type": "number" },
+        "customerName": { "type": "string" },
+        "status": { "type": "string", "enum": ["Novo", "Em Preparação", "Fechado"] },
+        "urgent": { "type": "boolean" },
+        "subtotal": { "type": "number" },
+        "tip": { "type": "number" },
+        "total": { "type": "number" },
+        "paymentStatus": { "type": "string", "enum": ["Pendente", "Pago"] },
+        "paymentMethod": { "type": "string" },
+        "mbwayAccountId": { "type": "string" },
+        "mbwayAccountName": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" },
+        "closedAt": { "type": "string" }
+      },
+      "required": ["eventId", "orderNumber", "status", "subtotal", "total", "paymentStatus", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/events/{eventId}": {
+      "schema": { "$ref": "#/entities/Event" },
+      "description": "Coleção de eventos"
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Coleção de produtos"
+    },
+    "/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/Category" },
+      "description": "Coleção de categorias"
+    },
+    "/mbwayAccounts/{accountId}": {
+      "schema": { "$ref": "#/entities/MbwayAccount" },
+      "description": "Coleção de contas MBWay"
+    },
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/Setting" },
+      "description": "Definições globais"
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Coleção de pedidos"
+    }
+  }
+}
